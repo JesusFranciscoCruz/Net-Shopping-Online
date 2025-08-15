@@ -1,0 +1,844 @@
+/* ===================================================================
+    styles.css — Landing Page de Sneakers
+    Paleta: #f5efe7 & #213555 | Tipografía Montserrat
+    Responsividad completa con media queries
+   =================================================================== */
+
+/* 1. VARIABLES GLOBALES */
+:root {
+    /* Colores principales de la paleta */
+    --color-bg: #f5efe7;         /* Color de fondo general */
+    --color-primary: #213555;    /* Color principal para textos y elementos */
+    --color-accent: #213555;     /* Color de acento (igual que el principal aquí) */
+    --color-text: var(--color-primary); /* Color de texto por defecto */
+    --color-muted: rgba(33, 53, 85, 0.7); /* Color de texto atenuado/transparente */
+
+    /* Tipografía base */
+    --font-sans: "Montserrat", sans-serif; /* Fuente principal para todo el sitio */
+    --title-lg: 2.5rem;    /* Tamaño grande para títulos principales */
+    --title-sm: 1.75rem;   /* Tamaño para subtítulos */
+
+    /* Espaciados globales */
+    --spacing-xxs: 0.25rem; /* Espaciado extra extra pequeño */
+    --spacing-xs: 0.5rem;   /* Espaciado extra pequeño */
+    --spacing: 1rem;        /* Espaciado base */
+    --spacing-lg: 2rem;     /* Espaciado grande */
+    --spacing-xl: 4rem;     /* Espaciado extra grande */
+
+    /* Bordes y radios */
+    --radius: 0.5rem;       /* Radio de borde estándar (8px) */
+
+    /* Transiciones */
+    --transition: 0.3s ease; /* Transición suave para efectos visuales */
+
+    /* Componentes */
+    --card-width: 280px;    /* Ancho base de tarjetas de producto */
+    --banner-padding: 0.75rem 1rem; /* Padding para banners promocionales */
+    --banner-font-sm: 0.9rem;       /* Tamaño de fuente pequeño para banners */
+}
+
+/* 2. RESET Y BASE GLOBAL */
+/* Elimina márgenes y paddings por defecto, y aplica box-sizing border-box a todos los elementos */
+*,
+*::before,
+*::after {
+    margin: 0;                /* Elimina márgenes por defecto */
+    padding: 0;               /* Elimina padding por defecto */
+    box-sizing: border-box;   /* Incluye el padding y el borde en el tamaño total del elemento */
+}
+
+/* Comportamiento suave de scroll en toda la página */
+html {
+    scroll-behavior: smooth;  /* Hace que el desplazamiento sea suave al navegar */
+}
+
+/* Estilos base del body */
+body {
+    font-family: var(--font-sans);         /* Fuente principal definida en variables */
+    background-color: var(--color-bg);     /* Color de fondo general */
+    color: var(--color-text);              /* Color de texto principal */
+    line-height: 1.6;                      /* Altura de línea para mejor legibilidad */
+    margin: 0;                             /* Elimina margen exterior */
+    padding: 0;                            /* Elimina padding exterior */
+}
+
+/* Elimina márgenes laterales globales de los hijos directos del body */
+body>* {
+    margin-left: 0;    /* Sin margen izquierdo */
+    margin-right: 0;   /* Sin margen derecho */
+}
+
+/* 3. ESPACIADO GENERAL ENTRE SECCIONES */
+/* Aplica padding vertical y horizontal a cada sección */
+section {
+    padding: var(--spacing-xl) var(--spacing-lg); /* Espaciado superior/inferior y lateral */
+}
+
+/* Títulos de sección */
+section>h1,
+section>h2 {
+    font-size: var(--title-lg);        /* Tamaño grande para títulos */
+    font-weight: 700;                  /* Negrita */
+    color: var(--color-primary);       /* Color principal */
+    margin-bottom: var(--spacing-lg);  /* Espaciado inferior */
+}
+
+/* 4. HERO SECTION */
+/* Contenedor principal del hero */
+.hero {
+    position: relative;        /* Posiciona elementos hijos absolutamente */
+    width: 100vw;              /* Ocupa todo el ancho de la ventana */
+    height: 100vh;             /* Ocupa todo el alto de la ventana */
+    min-height: 400px;         /* Altura mínima para pantallas pequeñas */
+    overflow: hidden;          /* Oculta desbordes */
+    display: flex;             /* Usa flexbox para alinear hijos */
+    align-items: stretch;      /* Estira los hijos verticalmente */
+}
+
+/* Video de fondo del hero */
+.hero__video {
+    position: absolute;        /* Posiciona sobre el contenedor hero */
+    top: 0;                    /* Arriba */
+    left: 0;                   /* Izquierda */
+    width: 100vw;              /* Ancho completo */
+    height: 100vh;             /* Alto completo */
+    object-fit: cover;         /* Cubre todo el contenedor sin deformarse */
+    object-position: center center; /* Centra el video */
+    z-index: 1;                /* Detrás de la capa de contenido */
+    filter: brightness(0.76) grayscale(20%); /* Oscurece y desatura el video */
+    pointer-events: none;      /* No permite interacción */
+    transition: filter 0.3s;   /* Transición suave al cambiar el filtro */
+}
+
+/* Capa de superposición sobre el video */
+.hero__overlay {
+    position: relative;        /* Permite posicionar hijos relativos a este contenedor */
+    z-index: 2;                /* Encima del video */
+    width: 100%;               /* Ancho completo */
+    display: flex;             /* Flexbox para alinear contenido */
+    flex-direction: column;    /* Apila hijos verticalmente */
+    align-items: center;       /* Centra horizontalmente */
+    justify-content: flex-start; /* Alinea arriba */
+    min-height: 100vh;         /* Altura mínima igual a la ventana */
+    pointer-events: none;      /* Solo los hijos con pointer-events: all serán interactivos */
+}
+
+/* Contenedor de textos del hero */
+.hero__texts {
+    margin-top: 3vw;           /* Espaciado superior responsivo */
+    width: 100%;               /* Ancho completo */
+    display: flex;             /* Flexbox para apilar textos */
+    flex-direction: column;    /* Apila verticalmente */
+    align-items: center;       /* Centra horizontalmente */
+    pointer-events: all;       /* Permite interacción (por ejemplo, selección de texto) */
+}
+
+/* Título principal del hero */
+.hero__title {
+    font-size: clamp(1rem, 3vw, 1.7rem); /* Tamaño responsivo entre 1rem y 1.7rem */
+    margin-bottom: 0.2rem;               /* Espaciado inferior */
+    margin-top: 0;                       /* Sin margen superior */
+    font-weight: 700;                    /* Negrita */
+    letter-spacing: 0.04em;              /* Espaciado entre letras */
+    line-height: 1.1;                    /* Altura de línea ajustada */
+    color: #fff;                         /* Texto blanco */
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.23); /* Sombra para contraste */
+}
+
+/* Subtítulo del hero */
+.hero__subtitle {
+    font-size: clamp(0.8rem, 1.5vw, 1.1rem); /* Tamaño responsivo */
+    font-weight: 400;                        /* Peso normal */
+    margin-bottom: 0;                        /* Sin margen inferior */
+    margin-top: 0;                           /* Sin margen superior */
+    color: #fff;                             /* Texto blanco */
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.13); /* Sombra ligera */
+}
+
+/* Botón de llamada a la acción en el hero */
+.hero__cta {
+    display: flex;                           /* Flexbox para centrar contenido */
+    align-items: center;                     /* Centra verticalmente */
+    justify-content: center;                 /* Centra horizontalmente */
+    position: absolute;                      /* Posiciona sobre el hero */
+    left: 50%;                               /* Centra horizontalmente */
+    bottom: 10vw;                            /* Espaciado inferior responsivo */
+    transform: translateX(-50%);             /* Ajusta para centrar exactamente */
+    background: transparent;                 /* Fondo transparente */
+    color: #fff;                             /* Texto blanco */
+    font-size: 0.7rem;                       /* Tamaño pequeño */
+    text-decoration: none;                   /* Sin subrayado */
+    border: 1px solid #fff;                  /* Borde blanco */
+    border-radius: 0.5rem;                     /* Bordes redondeados */
+    padding: 0.30rem 0.85rem;                /* Espaciado interno */
+    transition: background 0.3s, border 0.3s, transform 0.2s; /* Transiciones suaves */
+    box-shadow: none;                        /* Sin sombra */
+    pointer-events: all;                     /* Permite interacción */
+    cursor: pointer;                         /* Cursor de mano */
+}
+
+/* Efecto hover/focus en el botón CTA */
+.hero__cta:hover,
+.hero__cta:focus {
+    background: rgba(255, 255, 255, 0.11);   /* Fondo blanco translúcido */
+    border-color: #30cfc9;                   /* Borde color acento */
+    color: #fff;                             /* Mantiene texto blanco */
+    transform: translateX(-50%) scale(1.04); /* Efecto de escala */
+}
+
+
+/* 5. CARRUSEL DE PRODUCTOS */
+/* Contenedor principal del carrusel */
+.carousel {
+    position: relative;                      /* Permite posicionar botones absolutamente */
+    overflow: hidden;                        /* Oculta slides fuera del área visible */
+    padding-inline: var(--spacing-lg);       /* Espaciado lateral */
+}
+
+/* Título del carrusel */
+.carousel__title {
+    text-align: center;                      /* Centra el texto */
+    font-weight: 700;                        /* Negrita */
+    margin-block: var(--spacing-lg) var(--spacing); /* Espaciado arriba y abajo */
+}
+
+/* Contenedor de la pista del carrusel */
+.carousel__track-container {
+    overflow: hidden;                        /* Oculta slides fuera del área visible */
+}
+
+/* Pista de slides del carrusel */
+.carousel__track {
+    display: flex;                           /* Flexbox para alinear slides horizontalmente */
+    transition: transform var(--transition); /* Transición suave al mover slides */
+}
+
+/* Slide individual del carrusel */
+.carousel__slide {
+    min-width: var(--card-width);            /* Ancho mínimo definido por variable */
+    margin-right: var(--spacing);            /* Espaciado entre slides */
+    display: flex;                           /* Flexbox para centrar contenido */
+    justify-content: center;                 /* Centra horizontalmente */
+}
+
+/* Botones de navegación del carrusel */
+.carousel__button {
+    position: absolute;                      /* Posiciona sobre el carrusel */
+    top: 50%;                                /* Centra verticalmente */
+    transform: translateY(-50%);             /* Ajusta para centrar exactamente */
+    background: var(--color-bg);             /* Fondo igual al fondo general */
+    border: none;                            /* Sin borde */
+    font-size: 2rem;                         /* Tamaño grande */
+    color: var(--color-primary);             /* Color principal */
+    padding: var(--spacing-xs);              /* Espaciado interno */
+    border-radius: var(--radius);            /* Bordes redondeados */
+    cursor: pointer;                         /* Cursor de mano */
+    transition: background var(--transition);/* Transición suave */
+    z-index: 1;                              /* Encima de los slides */
+}
+
+/* Hover en botones del carrusel */
+.carousel__button:hover {
+    background: rgba(255, 255, 255, 0.8);    /* Fondo blanco translúcido */
+}
+
+/* Posición de los botones prev/next */
+.carousel__button--prev {
+    left: var(--spacing);                    /* Botón izquierdo */
+}
+.carousel__button--next {
+    right: var(--spacing);                   /* Botón derecho */
+}
+
+/* Sección de productos destacados: scroll horizontal */
+.featured-container {
+    display: flex;                           /* Flexbox para alinear tarjetas horizontalmente */
+    justify-content: center;                 /* Centra horizontalmente */
+    flex-wrap: wrap;                         /* Permite que las tarjetas se envuelvan */
+    gap: 15px;                               /* Espaciado entre tarjetas */
+    padding: 20px;                           /* Espaciado interno */
+}
+
+/* Estilos para la barra de scroll horizontal */
+.featured-container::-webkit-scrollbar {
+    height: 8px;                             /* Altura de la barra de scroll */
+}
+.featured-container::-webkit-scrollbar-thumb {
+    background: #ccc;                        /* Color del "pulgar" del scroll */
+    border-radius: 4px;                      /* Bordes redondeados */
+}
+
+/* Tarjeta de producto */
+.card {
+    background: white;                       /* Fondo blanco */
+    border-radius: 8px;                      /* Bordes redondeados */
+    flex: 0 0 220px;                         /* No crece, no se encoge, ancho fijo */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);/* Sombra ligera */
+    display: flex;                           /* Flexbox para apilar contenido */
+    flex-direction: column;                  /* Apila verticalmente */
+    overflow: hidden;                        /* Oculta desbordes */
+}
+
+/* Imagen de la tarjeta */
+.card img {
+    width: 100%;                             /* Ocupa todo el ancho */
+    height: 150px;                           /* Altura fija */
+    object-fit: cover;                       /* Cubre el área sin deformarse */
+}
+
+/* Contenido de la tarjeta */
+.card-content {
+    padding: 10px;                           /* Espaciado interno */
+}
+.card-content h3 {
+    font-size: 1em;                          /* Tamaño estándar */
+    margin: 5px 0;                           /* Espaciado arriba y abajo */
+}
+
+/* Precio destacado */
+.price {
+    font-weight: bold;                       /* Negrita */
+    color: #007BFF;                          /* Azul destacado */
+}
+
+/* Botón de la tarjeta */
+.card button {
+    margin: 10px;                            /* Espaciado exterior */
+    padding: 8px;                            /* Espaciado interno */
+    border: none;                            /* Sin borde */
+    background: #007BFF;                     /* Fondo azul */
+    color: white;                            /* Texto blanco */
+    cursor: pointer;                         /* Cursor de mano */
+    border-radius: 4px;                      /* Bordes redondeados */
+}
+.card button:hover {
+    background: #0056b3;                     /* Azul más oscuro al pasar el mouse */
+}
+
+/* Modal de producto */
+.modal {
+    display: none;                           /* Oculto por defecto */
+    position: fixed;                         /* Fijo en la pantalla */
+    z-index: 100;                            /* Encima de todo */
+    left: 0;                                 /* Desde el borde izquierdo */
+    top: 0;                                  /* Desde el borde superior */
+    width: 100%;                             /* Ancho completo */
+    height: 100%;                            /* Alto completo */
+    background-color: rgba(0, 0, 0, 0.6);    /* Fondo negro translúcido */
+}
+.modal-content {
+    background: var(--color-bg);             /* Fondo blanco */
+    max-width: 600px;                        /* Ancho máximo */
+    margin: 50px auto;                       /* Centrado vertical y horizontal */
+    padding: 20px;                           /* Espaciado interno */
+    position: relative;                      /* Para posicionar el botón de cierre */
+    border-radius: 8px;                      /* Bordes redondeados */
+}
+.modal-close {
+    position: absolute;                      /* Posiciona sobre el modal */
+    top: 10px;                               /* Arriba */
+    right: 15px;                             /* A la derecha */
+    font-size: 24px;                         /* Tamaño grande */
+    cursor: pointer;                         /* Cursor de mano */
+}
+.modal-images {
+    display: flex;                           /* Flexbox para imágenes */
+    gap: 10px;                               /* Espaciado entre imágenes */
+    overflow-x: auto;                        /* Scroll horizontal si hay muchas imágenes */
+    margin-bottom: 10px;                     /* Espaciado inferior */
+}
+.modal-images img {
+    max-height: 200px;                       /* Altura máxima */
+    border-radius: 4px;                      /* Bordes redondeados */
+}
+#addToCartBtn {
+    background: #28a745;                     /* Verde */
+    color: var(--color-bg);                   /* Texto blanco */
+    font-weight: 700;                          /* Negrita */
+    padding: 10px;                           /* Espaciado interno */
+    border: none;                            /* Sin borde */
+    margin-top: 10px;                        /* Espaciado superior */
+    cursor: pointer;                         /* Cursor de mano */
+    border-radius: 4px;                      /* Bordes redondeados */
+}
+#addToCartBtn:hover {
+    background: #218838;                     /* Verde más oscuro al pasar el mouse */
+}
+
+/* 6. carrusel de marcas */
+/* Contenedor principal del carrusel de marcas */
+.brands-carousel {
+    width: 100%;                              /* Ancho completo */
+    overflow: hidden;                         /* Oculta desbordes */
+    margin: 1rem 0;                           /* Espaciado vertical */
+}
+.brands-carousel-track-container {
+    overflow: hidden;                         /* Oculta desbordes */
+    width: 100%;                              /* Ancho completo */
+}
+.brands-carousel-track {
+    display: flex;                            /* Flexbox para alinear marcas */
+    flex-wrap: nowrap;                      /* Evita que los elementos se envuelvan */
+    transition: transform 0.5s ease-in-out;   /* Transición suave al mover */
+    will-change: transform;                   /* Optimización de rendimiento */
+}
+.brands-carousel-slide {
+    min-width: 120px;                         /* Tamaño de iconos de marca */
+    margin: 0 1rem;                           /* Espaciado lateral */
+    display: flex;                            /* Flexbox para centrar */
+    justify-content: center;                  /* Centra horizontalmente */
+    align-items: center;                      /* Centra verticalmente */
+}
+.brands-carousel-slide img {
+    max-width: 100%;                          /* Imagen no sobrepasa el contenedor */
+    height: auto;                             /* Altura automática */
+    display: block;                           /* Elimina espacio extra */
+}
+.brands-carousel-title {
+    text-align: center;                       /* Centra el texto */
+    font-weight: 700;                         /* Negrita */
+    margin-bottom: var(--spacing-lg);         /* Espaciado inferior */
+    color: var(--color-primary);              /* Color principal */
+}
+
+/* POP UP */
+/* Fondo del popup */
+.popup-Diseño {
+    position: fixed;                          /* Fijo en la pantalla */
+    top: 0;                                   /* Desde arriba */
+    left: 0;                                  /* Desde la izquierda */
+    width: 100%;                              /* Ancho completo */
+    height: 100%;                             /* Alto completo */
+    background-color: rgba(0, 0, 0, 0.5);     /* Fondo negro translúcido */
+    display: flex;                            /* Flexbox para centrar contenido */
+    justify-content: center;                  /* Centra horizontalmente */
+    align-items: center;                      /* Centra verticalmente */
+    z-index: 100;                             /* Encima de todo */
+}
+/* Contenido del popup */
+.popup-Diseño-Contenido {
+    background: #F5EFE7;                      /* Fondo beige */
+    color: #274A7D;                           /* Texto azul */
+    border-radius: 20px;                      /* Bordes redondeados */
+    padding: 30px;                            /* Espaciado interno */
+    text-align: center;                       /* Centra el texto */
+    font-weight: 700;                          /* Negrita */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);/* Sombra */
+}
+.popup-Diseño-Contenido button {
+    border-radius: 0.5rem;                    /* Bordes redondeados */
+    background-color: var(--color-accent);    /* Fondo igual al popup */
+    padding: 8px 18px;                        /* Espaciado interno */
+    margin-top: 13px;                         /* Espaciado superior */
+    color: var(--color-bg);
+}
+
+/* 7. TESTIMONIOS */
+/* Sección general de testimonios */
+.testimonials-section {
+    padding: 40px 20px;                       /* Espaciado interno */
+    background: var(--color-bg);               /* Fondo  */
+    text-align: center;                       /* Centra el texto */
+}
+.testimonials-section h2 {
+    font-size: 2rem;                           /* Título grande */
+    color: var(--color-accent);               /* azul oscuro */
+    margin-bottom: 25px;                      /* Espaciado inferior */
+}
+/* Contenedor de tarjetas de testimonios */
+.testimonials-container {
+    display: grid;                            /* Grid para apilar tarjetas */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsivo */
+    gap: 20px;                                /* Espaciado entre tarjetas */
+    background: var(--color-bg);
+}
+
+/* Tarjeta individual de testimonio */
+.testimonial-card {
+    background: white;                        /* Fondo blanco */
+    border-radius: 10px;                      /* Bordes redondeados */
+    padding: 20px;                            /* Espaciado interno */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);/* Sombra ligera */
+    display: flex;                            /* Flexbox para apilar contenido */
+    flex-direction: column;                   /* Apila verticalmente */
+    align-items: center;                      /* Centra horizontalmente */
+    opacity: 0;                               /* Inicio oculto para animación */
+    transform: translateY(20px);              /* Desplazado hacia abajo */
+    animation: fadeInUp 0.6s forwards;        /* Animación de entrada */
+}
+.testimonial-card img {
+    width: 80px;                              /* Tamaño de la foto */
+    height: 80px;
+    object-fit: cover;                        /* Cubre el área sin deformarse */
+    border-radius: 50%;                       /* Foto circular */
+    margin-bottom: 15px;                      /* Espaciado inferior */
+}
+.testimonial-card h3 {
+    font-size: 1.1em;                         /* Tamaño de nombre */
+    color: var(--color-primary);              /* Azul */
+    margin-bottom: 8px;                       /* Espaciado inferior */
+}
+.testimonial-card p {
+    font-size: 0.95em;                        /* Texto de testimonio */
+    color: var(--color-text);                 /* Gris */
+    margin-bottom: 10px;                      /* Espaciado inferior */
+}
+/* Estrellas de calificación */
+.stars {
+    color: #fbc02d;                           /* Amarillo */
+    font-size: 1.2em;                         /* Tamaño grande */
+}
+
+/* Animación de entrada (fadeIn + subida) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;                           /* Comienza invisible */
+        transform: translateY(20px);          /* Desplazado hacia abajo */
+    }
+    to {
+        opacity: 1;                           /* Termina visible */
+        transform: translateY(0);             /* En su lugar */
+    }
+}
+
+/* Animación de salida (fadeOut) */
+.fade-out {
+    animation: fadeOutDown 0.5s forwards;     /* Aplica animación de salida */
+}
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;                           /* Comienza visible */
+        transform: translateY(0);             /* En su lugar */
+    }
+    to {
+        opacity: 0;                           /* Termina invisible */
+        transform: translateY(20px);          /* Desplazado hacia abajo */
+    }
+}
+
+/* 8. MEDIA QUERIES – RESPONSIVIDAD */
+/* Ajustes para diferentes tamaños de pantalla */
+/* ----------- Móviles pequeños (hasta 480px) ----------- */
+@media (max-width: 480px) {
+    html, body {
+        font-size: 15px;
+    }
+    .hero {
+        min-height: 320px;
+        height: 70vh;
+    }
+    .hero__title {
+        font-size: 1.1rem;
+    }
+    .hero__subtitle {
+        font-size: 0.9rem;
+    }
+    .hero__cta {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.7rem;
+        bottom: 5vw;
+    }
+    .carousel__slide {
+        min-width: 220px;
+        margin-right: 0.5rem;
+    }
+    .featured-container {
+        gap: 8px;
+        padding: 10px;
+    }
+    .card {
+        flex: 0 0 160px;
+        font-size: 0.95em;
+    }
+    .card img {
+        height: 100px;
+    }
+    .modal-content {
+        max-width: 95vw;
+        padding: 10px;
+    }
+    .modal-images img {
+        max-height: 120px;
+    }
+    .testimonials-section {
+        padding: 20px 5px;
+    }
+    .testimonials-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .testimonial-card {
+        padding: 12px;
+    }
+    .promo-banner {
+        flex-direction: column;
+        font-size: 1rem;
+        padding: 0.5rem 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .promo-banner__btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .brands-carousel{
+        display: block !important;         /* Asegura que el carrusel se muestre como bloque */
+        width: 100vw;                      /* Ancho completo de la ventana */
+        overflow-x: auto;                  /* Permite scroll horizontal */
+        -webkit-overflow-scrolling: touch; /* Mejora el scroll en dispositivos táctiles */
+        margin: 1rem 0;                /* Espaciado vertical */
+    }
+
+    .brands-carousel-track{
+        display: flex;                     /* Muestra los elementos en fila */
+        flex-wrap: nowrap;                /* Evita que los elementos se envuelvan */
+    }
+
+    .brands-carousel-slide {
+        min-width: 70px;
+        margin: 0 0.3rem;
+    }
+}
+
+/* ----------- Tablets (481px a 991px) ----------- */
+@media (min-width: 481px) and (max-width: 991px) {
+    html, body {
+        font-size: 16px;
+    }
+    .hero {
+        min-height: 380px;
+        height: 80vh;
+    }
+    .hero__title {
+        font-size: 1.3rem;
+    }
+    .hero__subtitle {
+        font-size: 1rem;
+    }
+    .hero__cta {
+        font-size: 0.9rem;
+        padding: 0.3rem 1rem;
+        bottom: 7vw;
+    }
+    .carousel__slide {
+        min-width: 240px;
+        margin-right: 0.7rem;
+    }
+    .featured-container {
+        justify-content: flex-start;               /* Alinea a la izquierda */
+        overflow-x: auto;                     /* Permite scroll horizontal */
+        flex-wrap: nowrap;                    /* Evita que los elementos se envuelvan */
+        gap: 12px;                            /* Espaciado entre elementos */
+        padding: 15px;                        /* Espaciado interno */
+    }
+    .card {
+        flex: 0 0 180px;
+        font-size: 1em;
+    }
+    .card img {
+        height: 120px;
+    }
+    .modal-content {
+        max-width: 80vw;
+        padding: 15px;
+    }
+    .modal-images img {
+        max-height: 160px;
+    }
+    .testimonials-section {
+        padding: 30px 10px;
+    }
+    .testimonials-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .testimonial-card {
+        padding: 16px;
+    }
+    .promo-banner {
+        font-size: 1.1rem;
+        padding: 0.7rem 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .brands-carousel{
+        display: block !important;         /* Asegura que el carrusel se muestre como bloque */
+        width: 100vw;                      /* Ancho completo de la ventana */
+        overflow-x: auto;                  /* Permite scroll horizontal */
+        -webkit-overflow-scrolling: touch; /* Mejora el scroll en dispositivos táctiles */
+        margin: 1rem 0;                /* Espaciado vertical */
+    }
+
+    .brands-carousel-track{
+        display: flex;                     /* Muestra los elementos en fila */
+        flex-wrap: nowrap;                /* Evita que los elementos se envuelvan */
+    }
+
+    .brands-carousel-slide {
+        min-width: 70px;
+        margin: 0 0.3rem;
+    }
+}
+
+/* ----------- Laptops y pantallas grandes (992px en adelante) ----------- */
+@media (min-width: 992px) {
+    html, body {
+        font-size: 17px;
+    }
+    .hero {
+        min-height: 400px;
+        height: 100vh;
+    }
+    .hero__title {
+        font-size: 1.7rem;
+    }
+    .hero__subtitle {
+        font-size: 1.1rem;
+    }
+    .hero__cta {
+        font-size: 1rem;
+        padding: 0.35rem 1.2rem;
+        bottom: 10vw;
+    }
+    .carousel__slide {
+        min-width: var(--card-width);
+        margin-right: var(--spacing);
+    }
+    .featured-container {
+        gap: 15px;
+        padding: 20px;
+    }
+    .card {
+        flex: 0 0 220px;
+        font-size: 1.05em;
+    }
+    .card img {
+        height: 150px;
+    }
+    .modal-content {
+        max-width: 600px;
+        padding: 20px;
+    }
+    .modal-images img {
+        max-height: 200px;
+    }
+    .testimonials-section {
+        padding: 40px 20px;
+    }
+    .testimonials-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .testimonial-card {
+        padding: 20px;
+    }
+    .promo-banner {
+        font-size: var(--banner-font-sm);
+        padding: var(--banner-padding);
+        margin-bottom: var(--spacing-lg);
+    }
+    .brands-carousel-slide {
+        min-width: 120px;
+        margin: 0 1rem;
+    }
+}
+
+/* ----------- Ajustes generales para modales y popups ----------- */
+@media (max-width: 600px) {
+    .modal-content {
+        max-width: 98vw;
+        margin: 10px auto;
+        padding: 8px;
+    }
+    .modal-close {
+        top: 5px;
+        right: 8px;
+        font-size: 20px;
+    }
+    .popup-Diseño-Contenido {
+        padding: 15px;
+        font-size: 1em;
+    }
+    .popup-Diseño-Contenido button {
+        padding: 6px 12px;
+        font-size: 0.95em;
+    }
+}
+
+/* ----------- Ajustes para scroll horizontal en contenedores ----------- */
+@media (max-width: 991px) {
+    .featured-container,
+    .brands-carousel-track {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+}
+
+/* ----------- Ajustes para accesibilidad y legibilidad ----------- */
+@media (max-width: 480px) {
+    section>h1,
+    section>h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    .promo-banner__text {
+        font-size: 1rem;
+    }
+}
+
+/* ----------- Oculta elementos no esenciales en móviles ----------- */
+@media (max-width: 480px) {
+    .brands-carousel-title {
+        font-size: 1rem;
+        margin-bottom: 0.7rem;
+    }
+    .testimonials-section h2 {
+        font-size: 1.2em;
+    }
+}
+
+/* ----------- Mejora la experiencia táctil ----------- */
+@media (pointer: coarse) {
+    .carousel__button,
+    .promo-banner__btn,
+    .card button,
+    #addToCartBtn {
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 1em;
+    }
+}
+
+/* ----------- Ajustes para imágenes responsivas ----------- */
+@media (max-width: 480px) {
+    .card img,
+    .modal-images img {
+        width: 100%;
+        height: auto;
+        max-height: 100px;
+    }
+}
+
+/* ----------- Ajustes para inputs y selects en modales ----------- */
+@media (max-width: 600px) {
+    #sizeSelect,
+    #quantityInput {
+        width: 100%;
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+}
+
+/* ----------- Ajustes para grid de testimonios en pantallas medianas ----------- */
+@media (min-width: 600px) and (max-width: 991px) {
+    .testimonials-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ----------- Ajustes para grid de testimonios en pantallas grandes ----------- */
+@media (min-width: 992px) {
+    .testimonials-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

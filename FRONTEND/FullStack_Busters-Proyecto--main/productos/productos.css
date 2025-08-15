@@ -1,0 +1,187 @@
+/* Botón azul personalizado para popups y acciones principales */
+.btn-azul-custom {
+  background: #0d6efd;
+  color: #084298;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-azul-custom:hover, .btn-azul-custom:focus {
+  background: #084298;
+  color: #fff;
+}
+/* Todas las imágenes de cards tendrán el mismo tamaño y se recortan centradas */
+.card-img-fixed {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center;
+  background: #f5f5f5;
+}
+/* productos.css */
+body{
+ font-family: "Montserrat", sans-serif;
+    background-color: #f5efe7;
+    color: #274A7D;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+.contenedor-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #E5D5C3;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+  background-color: #E5D5C3;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card select,
+.card input[type="number"] {
+  width: 48%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.card button {
+  margin-top: 10px;
+}
+
+#filterAccordion {
+  background-color: #E5D5C3; /* Cambia este color al que prefieras */
+  border-radius: 10px;
+  padding: 1rem;
+}
+#accordion-item{
+  background-color: #E5D5C3; /* Cambia este color al que prefieras */
+  border-radius: 10px;
+  padding: 1rem;
+}
+#accordion-header {
+  background-color: #E5D5C3;
+  border-radius: 10px;
+  padding: 1rem;
+}
+.product-card__btn {
+    background-color: #213555;
+    color: #f5efe7;
+    border:1px solid #f5efe7;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.product-card__btn:hover,
+.product-card__btn:focus {
+    background-color: #1b2f4a;
+    transform: translateY(-2px);
+}
+.aniadir-carrito_btn {
+    background-color: #213555;
+    color: #f5efe7;
+    border:1px solid #f5efe7;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.aniadir-carrito_btn:hover,
+.aniadir-carrito_btn:focus {
+    background-color: #1b2f4a;
+    transform: translateY(-2px);
+}
+/* POP UP*/
+.popup-Diseño{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.popup-Diseño-Contenido{
+  background: #F5EFE7 ;
+  color: #274A7D;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.popup-Diseño-Contenido button{
+  border-radius: 0.5rem;
+  background-color: #F5EFE7;
+  padding: 8px 18px;
+  margin-top: 13px;
+}
+
+/* Aplica el mismo estilo a los botones del acordeón */
+#filterAccordion .accordion-button {
+    background-color: #E5D5C3;
+    color: #242322;
+    border: 1px solid #f5efe7;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem !important;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    font-family: "Montserrat", sans-serif;
+}
+
+#filterAccordion .accordion-button:hover,
+#filterAccordion .accordion-button:focus {
+    background-color: #1b2f4a;
+    color: #f5efe7;
+    transform: translateY(-2px);
+}
